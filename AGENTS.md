@@ -1,77 +1,44 @@
 # AGENTS.md
 
-## Repository Purpose
+## Repository Overview
 
-This repository is a reference implementation of AI Agent-friendly software engineering practices.
+This repository is a reference for concise, effective collaboration between humans and coding agents. It demonstrates engineering context, repository guidance, architecture, design knowledge, reusable skills, contracts, and executable verification without prescribing an application architecture or technology stack.
 
-Its purpose is to demonstrate how repository structure, explicit contracts, architecture rules, and executable verification can improve collaboration between humans and coding agents.
+It also maintains the source of the Agent Engineering Foundation Skill.
 
-## Start Here
+## Technology Stack
 
-Before making a change:
-
-1. Identify the affected area.
-2. Read `.agents/architecture.md` for system boundaries.
-3. Read `.agents/playbook.md` for the expected engineering workflow.
-4. Read any relevant file under `contracts/`.
-5. Inspect the current implementation and tests before making assumptions.
-
-For architectural changes, also inspect relevant ADRs under `docs/decisions/`.
-
-For reusable guidance on adapting engineering foundations to a project, see the [Agent Engineering Foundation Skill](.agents/skills/agent-engineering-foundation/SKILL.md), maintained here alongside the template. Project-specific constraints take precedence.
+The reference repository consists of Markdown documentation, Git, a GNU Make/Bash verification entry point, and GitHub Actions. It is not a runnable application or a framework-specific starter kit.
 
 ## Repository Map
 
-- `apps/` — runnable applications.
-- `packages/` — reusable application or domain packages.
-- `migrations/` — versioned database schema changes.
-- `tests/` — repository-level and cross-module tests.
-- `.agents/` — concise Agent-oriented engineering context.
-- `contracts/` — stable engineering constraints.
-- `docs/decisions/` — significant architecture decisions.
-- `.github/` — contribution and CI workflows.
+- `.agents/` — repository guidance, architecture, design, workflow, and skills.
+- `examples/` — illustrative project layouts and engineering contracts; these are references, not active project requirements.
+- `docs/decisions/` — significant architectural decisions and their rationale.
+- `.github/` — contribution templates and CI.
+- `README.md` — public introduction and usage of the reference model.
+- `CHANGELOG.md` — notable changes organized by release.
+- `Makefile` — verification of this reference repository.
 
-## Sources of Truth
+## Repository Guidance
 
-Prefer authoritative, executable sources over descriptive documentation.
+Read [Forbidden](.agents/forbidden.md) and [Recommended](.agents/recommended.md) before making changes. They contain maintainer-defined repository-wide prohibitions and preferences, respectively. Load other context according to the task.
 
-In general:
+## Context Routing
 
-1. source code and tests;
-2. schemas, migrations, specifications, and generated contracts;
-3. repository configuration;
-4. engineering documentation.
+| Task | Relevant context |
+| --- | --- |
+| Repository structure or engineering boundaries | [.agents/architecture.md](.agents/architecture.md) |
+| Design direction and design resources | [.agents/design.md](.agents/design.md) |
+| Development, verification, or delivery workflow | [.agents/playbook.md](.agents/playbook.md) |
+| Adapting the model to a project | [examples/README.md](examples/README.md) |
+| Significant architectural decisions | [docs/decisions/](docs/decisions/) |
+| Reusable agent workflow | [.agents/skills/](.agents/skills/) |
 
-Documentation explains intent and constraints but MUST NOT be used to override the actual implementation or machine-readable contract.
+The [Agent Engineering Foundation Skill](.agents/skills/agent-engineering-foundation/SKILL.md) is maintained here for use in other projects as well. Project-specific context and requirements determine how the reference model is applied.
 
-If documentation and implementation disagree, identify the inconsistency rather than silently choosing one.
-
-## Core Rules
-
-- Keep changes minimal and coherent.
-- Do not introduce unrelated refactoring.
-- Do not silently break public contracts.
-- Do not manually edit generated artifacts.
-- Preserve architectural dependency boundaries.
-- Add or update tests when observable behavior changes.
-- Use versioned migrations for persistent schema changes.
-- Do not modify released migrations in place.
-- Record significant architectural decisions as ADRs when appropriate.
+Inspect the relevant source, configuration, tests, or specifications when working on a real implementation. Documentation describes intent and expectations; implementation artifacts and execution results describe actual behavior. Resolve discrepancies in the context of the task rather than silently treating either as universally authoritative.
 
 ## Verification
 
-Before considering a change complete, run:
-
-```bash
-make check
-```
-
-If the full check cannot be completed, clearly report what was and was not verified.
-
-Before finishing:
-
-1. inspect the final diff;
-2. remove unrelated changes;
-3. confirm affected contracts remain valid;
-4. update `CHANGELOG.md` when the change is notable;
-5. add or update an ADR when a significant architectural decision was made.
+Run `make check` for changes to this reference repository. See the [playbook](.agents/playbook.md) for its development and delivery workflow.
