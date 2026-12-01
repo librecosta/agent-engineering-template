@@ -6,24 +6,32 @@ REQUIRED_FILES := \
 	README.md \
 	AGENTS.md \
 	CHANGELOG.md \
+	LICENSE \
+	.gitignore \
+	Makefile \
 	.agents/architecture.md \
+	.agents/design.md \
 	.agents/playbook.md \
-	contracts/compatibility.md \
-	contracts/data.md \
-	contracts/upstream.md \
+	.agents/forbidden.md \
+	.agents/recommended.md \
+	.agents/skills/agent-engineering-foundation/SKILL.md \
+	examples/README.md \
+	examples/backend.md \
+	examples/frontend.md \
+	examples/fullstack.md \
+	examples/creative-computing.md \
+	examples/libraries-and-cli.md \
+	examples/contracts/compatibility.md \
+	examples/contracts/data.md \
+	examples/contracts/upstream.md \
 	docs/decisions/README.md \
 	docs/decisions/0001-use-monorepo.md \
-	docs/decisions/0002-prefer-executable-constraints.md
-
-REQUIRED_DIRS := \
-	.github \
-	.agents \
-	contracts \
-	docs/decisions \
-	apps \
-	packages \
-	migrations \
-	tests
+	docs/decisions/0002-prefer-executable-constraints.md \
+	docs/decisions/0003-adopt-cross-stack-reference-model.md \
+	.github/ISSUE_TEMPLATE/bug_report.yml \
+	.github/ISSUE_TEMPLATE/feature_request.yml \
+	.github/pull_request_template.md \
+	.github/workflows/ci.yml
 
 .PHONY: help setup check check-structure check-whitespace
 
@@ -41,7 +49,7 @@ setup: ## Verify the minimal local toolchain
 check: check-structure check-whitespace ## Run all repository-wide verification
 	@echo "All checks passed."
 
-check-structure: ## Verify required repository files and directories
+check-structure: ## Verify reference repository files
 	@set -euo pipefail; \
 	for file in $(REQUIRED_FILES); do \
 		if [[ ! -f "$$file" ]]; then \
@@ -49,19 +57,13 @@ check-structure: ## Verify required repository files and directories
 			exit 1; \
 		fi; \
 	done; \
-	for dir in $(REQUIRED_DIRS); do \
-		if [[ ! -d "$$dir" ]]; then \
-			echo "error: required directory is missing: $$dir"; \
-			exit 1; \
-		fi; \
-	done; \
 	echo "Repository structure is valid."
 
-check-whitespace: ## Reject trailing whitespace in tracked text files
-	@set -euo pipefail; \
-	if git grep -nI -E '[[:blank:]]+$$' -- .; then \
-		echo; \
-		echo "error: trailing whitespace found"; \
-		exit 1; \
-	fi; \
-	echo "Whitespace check passed."
+check-whitespace: ## Reject trailing whitespace in tracked and non-ignored untracked text files
+	@status=0; \
+	git grep --untracked -nI -E $$'[[:blank:]]+\r?$$' -- . || status=$$?; \
+	case "$$status" in \
+		0) echo "error: trailing whitespace found"; exit 1 ;; \
+		1) echo "Whitespace check passed." ;; \
+		*) echo "error: git grep failed (exit $$status)" >&2; exit "$$status" ;; \
+	esac

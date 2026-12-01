@@ -1,6 +1,6 @@
 # Architecture Decision Records
 
-Architecture Decision Records (ADRs) capture significant engineering decisions and the reasoning behind them.
+Architecture Decision Records (ADRs) capture significant architectural and engineering decisions and the reasoning behind them.
 
 They exist to preserve context that may not be obvious from the current implementation alone.
 
@@ -61,6 +61,8 @@ Use a monotonically increasing numeric prefix and a short descriptive name:
 0003-example-future-decision.md
 ```
 
+The current reference model is described in [ADR-0003](0003-adopt-cross-stack-reference-model.md). Earlier decisions remain available for their historical rationale.
+
 Do not renumber existing ADRs.
 
 ## Writing Principles
@@ -85,10 +87,11 @@ If a decision changes, prefer a new ADR that supersedes the old one.
 
 - `AGENTS.md` routes agents to relevant engineering context.
 - `.agents/architecture.md` describes the current architectural model and invariants.
-- `contracts/` defines stable constraints.
+- `.agents/design.md` describes design intent and points to design resources where relevant.
+- A project's actual contracts define stable constraints; this repository's [contract examples](../../examples/README.md) are illustrative references.
 - ADRs explain **why significant decisions were made**.
 - `CHANGELOG.md` records notable changes over time.
 
-The current architecture is authoritative for how the repository works today.
+Current architecture documentation describes the system model and intended boundaries; implementation artifacts and execution results show actual behavior.
 
 ADRs preserve the reasoning that led there.
