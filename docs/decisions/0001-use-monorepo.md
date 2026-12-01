@@ -1,6 +1,6 @@
 # ADR-0001: Use a Monorepo
 
-**Status:** Accepted
+**Status:** Superseded by [ADR-0003](0003-adopt-cross-stack-reference-model.md).
 
 ## Context
 

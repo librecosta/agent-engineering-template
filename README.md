@@ -1,193 +1,108 @@
 # Agent Engineering Template
 
-A practical reference repository for AI Agent-friendly software engineering.
+A practical reference for making software repositories easier for humans and coding agents to understand, modify, and verify.
 
-This project demonstrates how to structure a repository so that humans and coding agents can collaborate with clear context, explicit constraints, reproducible verification, and durable engineering decisions.
+The model is intentionally small: concise repository context, clear responsibilities, explicit boundaries, reusable skills, and verification through the project's own tools. It is not tied to a particular language, framework, architecture, or coding agent.
 
-It is not tied to any specific AI model, coding agent, framework, or programming language.
+## Reference and Skill
 
-## Template and Skill
+This repository maintains two related resources:
 
-This repository maintains two complementary resources:
+- **Reference repository:** demonstrates how engineering context, guidance, examples, decisions, and verification can be organized.
+- **[Agent Engineering Foundation Skill](.agents/skills/agent-engineering-foundation/SKILL.md):** reusable guidance for initializing or improving engineering foundations in a real project.
 
-- **Agent Engineering Template:** practical engineering organization references and examples. The structure is a reference, not a layout every project must copy.
-- **[Agent Engineering Foundation Skill](.agents/skills/agent-engineering-foundation/SKILL.md):** reusable guidance for coding agents to establish engineering foundations selectively, according to the actual project.
-
-This repository is the Skill's maintenance source. Storing the Skill here does not automatically activate it in other repositories or global Codex sessions; install or explicitly reference it in the environment where it will be used.
-
-Each project's concrete engineering constraints take precedence over the general template and guidance.
-
-Development flows through `develop` → PR → `pre-master` → PR → `master`. `master` is the default branch and release baseline; `pre-master` is for integration and acceptance.
-
-## Why
-
-Coding agents work best when a repository makes its engineering intent explicit.
-
-A good Agent-friendly repository should make it easy to answer:
-
-- What is this system?
-- Where should I make a change?
-- What must not be broken?
-- Which source is authoritative?
-- How do I verify my work?
-- Why was an important architectural decision made?
-
-This template provides a minimal structure for answering those questions without turning the repository into a large collection of Agent-specific documentation.
-
-## Principles
-
-### Keep context small and high-signal
-
-Agents should not need to read the entire repository before making a safe change.
-
-Documentation should route them toward the relevant source, contract, or decision.
-
-### Prefer executable constraints over written instructions
-
-If a rule can be enforced by tests, linters, schemas, dependency checks, or CI, prefer enforcement over prose.
-
-### Prefer source code over duplicated documentation
-
-Source code, schemas, migrations, generated specifications, and tests should remain the primary source of truth.
-
-Documentation should explain intent and constraints rather than duplicate implementation details.
-
-### Make boundaries explicit
-
-Architecture and compatibility boundaries should be easy for both humans and agents to identify.
-
-### Make verification reproducible
-
-Local development and CI should use the same verification entry points whenever possible.
+Use the model selectively rather than copying the entire repository. The Skill is maintained here; using it in another repository or globally requires installation or explicit invocation through the agent environment. The project's actual architecture and requirements determine the adaptation.
 
 ## Repository Structure
 
 ```text
 .
 ├── AGENTS.md
-├── CHANGELOG.md
-├── Makefile
-│
 ├── .agents/
 │   ├── architecture.md
+│   ├── design.md
 │   ├── playbook.md
+│   ├── forbidden.md
+│   ├── recommended.md
 │   └── skills/
-│       └── agent-engineering-foundation/
-│           └── SKILL.md
-│
-├── contracts/
-│   ├── compatibility.md
-│   ├── data.md
-│   └── upstream.md
-│
-├── docs/
-│   └── decisions/
-│
+├── examples/
+│   └── contracts/
+├── docs/decisions/
 ├── .github/
-│   ├── ISSUE_TEMPLATE/
-│   ├── workflows/
-│   └── pull_request_template.md
-│
-├── apps/
-├── packages/
-├── migrations/
-└── tests/
+├── Makefile
+└── CHANGELOG.md
 ```
 
-### `AGENTS.md`
+This is the structure of the reference repository, not a required application layout.
 
-The primary entry point for coding agents.
+## Agent Context
 
-It provides a concise repository map, points to relevant context, identifies sources of truth, and defines the minimum verification requirements.
+[AGENTS.md](AGENTS.md) is the concise entry point: project purpose, repository map, guidance, relevant context, and verification. A complex subproject can have a local `AGENTS.md` for context specific to its scope.
 
-### `.agents/`
+| Resource | Purpose |
+| --- | --- |
+| [Architecture](.agents/architecture.md) | Current system structure, responsibilities, and boundaries |
+| [Design](.agents/design.md) | Design intent and authoritative design resources, where relevant |
+| [Playbook](.agents/playbook.md) | Actual development, verification, and delivery workflow |
+| [Forbidden](.agents/forbidden.md) | Maintainer-defined repository-wide prohibitions |
+| [Recommended](.agents/recommended.md) | Maintainer-defined repository-wide preferences |
+| [Skills](.agents/skills/) | Reusable workflows for recurring tasks |
 
-High-signal context for agents and contributors.
+Read the repository guidance and load other context according to the task. Keep information in the resource that owns it; source code, configuration, specifications, and tests describe concrete implementation, while design and contracts explain intent and commitments.
 
-- `architecture.md` explains the system structure and architectural invariants.
-- `playbook.md` defines the expected workflow for making changes.
+### Repository Guidance
 
-### `contracts/`
+`forbidden.md` and `recommended.md` start without rules. Maintainers can add a short numbered Markdown list of real long-term prohibitions or preferences as collaboration experience accumulates. Forbidden entries are explicit constraints; Recommended entries express preferred approaches and allow justified alternatives. Agents may suggest improvements, but permanent guidance is maintained according to the maintainer's intent.
 
-Stable engineering constraints.
+Do not turn every correction or temporary task requirement into a new repository rule.
 
-- `compatibility.md` defines compatibility expectations.
-- `data.md` defines persistent data and migration rules.
-- `upstream.md` defines assumptions around external systems and dependencies.
+## Cross-Stack Examples
 
-### `docs/decisions/`
+The [engineering examples](examples/README.md) illustrate different project shapes:
 
-Architecture Decision Records (ADRs) explain significant engineering decisions and the reasoning behind them.
+- [Backend](examples/backend.md)
+- [Frontend](examples/frontend.md)
+- [Full-stack](examples/fullstack.md)
+- [Creative Computing](examples/creative-computing.md)
+- [Libraries and CLI](examples/libraries-and-cli.md)
 
-### `Makefile`
+They demonstrate useful architectural concerns and verification approaches without supplying application scaffolds or framework dependencies. Use the language and framework's own conventions. Choose monorepos or separate repositories based on actual evolution, ownership, and release needs.
 
-Provides a small, stable command surface for development and verification.
+### Contracts
 
-The preferred repository-wide verification command is:
+[Contract references](examples/README.md) illustrate [compatibility](examples/contracts/compatibility.md), [data](examples/contracts/data.md), and [upstream](examples/contracts/upstream.md) concerns. Real projects can document other stable boundaries as needed, using `contracts/` or their existing conventions.
 
-```bash
+Prefer machine-readable specifications and executable checks where they express the contract directly. Preserve real published commitments and production data; do not create speculative compatibility layers for unreleased or retired implementation details.
+
+## Documentation and Decisions
+
+Maintain current architecture, design, workflow, and contract knowledge when it changes. Keep useful research or verification evidence where it has lasting value. Temporary plans and reports need not become permanent documentation.
+
+Use `.local/` for repository-local temporary material when useful. It is ignored by Git. Information needed by other contributors or environments belongs in an appropriate shared resource.
+
+[Architecture Decision Records](docs/decisions/README.md) preserve the rationale of significant decisions. Use Git history for detailed changes rather than turning ADRs or documentation into development logs.
+
+[CHANGELOG.md](CHANGELOG.md) summarizes notable release changes. For small and medium-sized projects, reviewing Git history and relevant diffs before a release is an efficient way to maintain a human-readable changelog. Larger projects may prefer release notes or their existing process.
+
+## Verification
+
+Use the project's existing language, build, and test tools. Prefer a discoverable verification path and reuse its checks in CI when useful. Verification should match the actual change: behavior tests, builds, browser review, runtime checks, or performance measurements where relevant.
+
+This reference repository uses GNU Make, Bash, and Git:
+
+```sh
+make help
+make setup
 make check
 ```
 
-### `CHANGELOG.md`
+GitHub Actions runs the same `make check` command. Other projects do not need to adopt Makefile or this repository's verification targets.
 
-Records notable released and unreleased changes.
+## Contributing
 
-It is not a replacement for Git history.
+Development follows `develop` → pull request → `pre-master` → pull request → `master`. See the [engineering playbook](.agents/playbook.md) for the repository workflow.
 
-## Human-Agent Workflow
-
-A typical change should follow this flow:
-
-```text
-Intent
-  ↓
-Issue / Task
-  ↓
-AGENTS.md
-  ↓
-Relevant architecture and contracts
-  ↓
-Implementation
-  ↓
-Tests and verification
-  ↓
-make check
-  ↓
-Pull Request
-  ↓
-Review
-  ↓
-CHANGELOG / ADR when applicable
-```
-
-The goal is not to make agents autonomous at any cost.
-
-The goal is to make engineering intent, constraints, and verification sufficiently explicit that humans and agents can work within the same repository model.
-
-## Using This Template
-
-Use the structure as a starting point rather than a mandatory specification.
-
-Remove documents that do not represent a real constraint in your project.
-
-Add new Agent-facing documentation only when it has a clear and distinct responsibility.
-
-A useful rule is:
-
-> Prefer fewer high-signal documents and stronger executable verification.
-
-## What This Project Is Not
-
-This repository is not:
-
-- an AI Agent framework;
-- a prompt collection;
-- a replacement for project documentation;
-- a universal software architecture;
-- a requirement to use a monorepo.
-
-It is a reference model for designing repositories that are easier for coding agents and humans to understand, modify, and verify.
+Keep the reference model concise and adapt it to real engineering needs. The goal is better collaboration, not more agent-specific infrastructure.
 
 ## License
 
