@@ -1,190 +1,73 @@
 ---
 name: agent-engineering-foundation
-description: Use when initializing a project, designing or restructuring a repository, or improving engineering foundations. Prefer an Agent-friendly repository model with concise context routing, explicit constraints, durable decisions, clear sources of truth, and reproducible executable verification.
+description: Establish or improve human-agent engineering foundations when initializing a project or restructuring repository context, AGENTS.md, guidance, skills, architecture and design documentation, or verification tooling.
+
 ---
 
 # Agent Engineering Foundation
 
-Design repositories so humans and coding agents can understand, modify, and verify the project with minimal ambiguity and context overhead.
+Make the repository easy for humans and coding agents to understand, modify, and verify. Keep context small, knowledge discoverable, and engineering practices grounded in the actual project.
 
-Reference model:
-https://github.com/librecosta/agent-engineering-template
+Reference: [LibreCosta Agent Engineering Template](https://github.com/librecosta/agent-engineering-template). Use its project-shape and contract examples when useful; this skill is self-contained and does not require cloning the reference repository.
 
-Repository-local requirements and the project's real architecture take precedence over the reference structure.
+## Adapt to the project
 
-Preserve the responsibilities of the model, not necessarily its exact filenames or directories.
+1. Inspect existing instructions, repository structure, implementation, configuration, documentation, and verification tools relevant to the task.
+2. Identify the context, engineering boundaries, or workflows that need improvement. Reuse existing resources and conventions rather than creating parallel ones.
+3. Establish or update the relevant foundations below. For a new project, follow its language and framework conventions; for an existing project, consolidate useful knowledge and retain what still serves a purpose.
+4. Verify the affected resources and commands, review the changes, and summarize the resulting structure and any relevant verification limits. Follow the requested scope of work and delivery.
 
-## Core Principles
+Ordinary feature work does not require repository-wide governance. Apply the model selectively, not as a mandatory directory layout or completion checklist.
 
-Prefer:
+## Repository context
 
-- small, high-signal Agent context;
-- explicit architectural and compatibility boundaries;
-- authoritative machine-readable sources of truth;
-- executable constraints over prose-only rules;
-- one stable repository verification path;
-- durable records for significant engineering decisions;
-- minimal documentation that explains intent rather than duplicates implementation.
+Use `AGENTS.md` as the concise entry point: project purpose, important technologies and directories, repository guidance, task-specific context links, and actual verification commands. Add scoped `AGENTS.md` files only where a subproject needs distinct context.
 
-Do not add engineering files merely for completeness.
+Use `.agents/` (or an existing equivalent) to separate these responsibilities:
 
-## Repository Model
+| Resource                 | Responsibility                                               |
+| ------------------------ | ------------------------------------------------------------ |
+| `forbidden.md`           | Maintainer-defined repository-wide prohibitions              |
+| `recommended.md`         | Maintainer-defined repository-wide preferences               |
+| `architecture.md`        | Actual system structure, responsibilities, boundaries, and runtime model |
+| `design.md`              | Design intent, visual and interaction language, and creative direction |
+| `playbook.md`            | Project-specific development, verification, and delivery workflow |
+| `skills/<name>/SKILL.md` | Reusable workflows for recurring repository-specific tasks   |
 
-When useful, establish these responsibilities:
+When establishing this guidance model, create missing `forbidden.md` and `recommended.md` with just `# Forbidden` and `# Recommended`, respectively, unless the maintainer has supplied lasting rules. Use short numbered Markdown lists as guidance accumulates. Preserve existing valid rules and preferences. Forbidden entries are explicit constraints; Recommended entries express preferences and allow justified alternatives. The maintainer controls permanent guidance; propose changes rather than turning task-specific corrections into standing rules.
 
-```text
-Context
-├── AGENTS.md
-└── .agents/
+Route agents from `AGENTS.md` to both guidance files before changes and to other resources according to the task. Architecture and playbook documents are useful when the project has distinct context to explain; create design context when the project has meaningful visual, interactive, or creative concerns. Link to existing detailed resources rather than duplicating them. Extract repository skills from real recurring workflows; do not copy this foundation skill into every project by default.
 
-Constraints
-└── contracts/
+## Architecture and design
 
-Verification
-├── Makefile / Taskfile / justfile / equivalent
-└── CI
+Describe actual responsibilities, dependencies, state and resource ownership, data and control flows, and lifecycles where relevant. Choose the layout that fits the project; monorepos suit closely related components that evolve together, while independent release, access, licensing, or lifecycle boundaries can justify separate repositories.
 
-History
-├── CHANGELOG.md
-└── architecture decision records
-```
+Frontend and full-stack projects may need feature, shared UI, state, computation, and client/server boundaries. Graphics, games, media, and WASM projects may need rendering or processing pipelines, time models, resource ownership, and platform lifecycles. Services, libraries, and CLI tools may need domain, persistence, integration, or public-interface boundaries. These are relevant concerns, not prescribed layers.
 
-The names and locations may differ when the repository already has suitable conventions.
+Keep design intent in the design context and concrete parameters in their authoritative resources: tokens, styles, shared components, galleries, scene specifications, shaders, audio systems, or other real implementation assets. Share foundations where semantics and evolution are genuinely shared; avoid speculative abstractions. Changes should be proportional to the intended outcome, including complete replacement of obsolete implementations when a redesign calls for it.
 
-## Agent Context
+## Contracts and authority
 
-Provide one obvious Agent entry point, preferably `AGENTS.md`.
+Document stable boundaries with actual consumers or requirements in `contracts/` or the existing equivalent. Examples include published interfaces, persistent data, external integrations, runtime constraints, file formats, and worker protocols. Keep semantic agreements in prose and concrete structures in schemas, types, specifications, migrations, or source as appropriate. Create contracts only when they have a real purpose.
 
-It SHOULD briefly explain:
+Distinguish current behavior from intended behavior: code, configuration, and execution results show what the system does; design, contracts, and architectural decisions describe what it should do and why. When these disagree, resolve the discrepancy in the context of the task rather than silently treating either as universally authoritative. Change generated artifacts through their source and generator.
 
-- repository purpose;
-- important areas;
-- where deeper context lives;
-- important sources of truth;
-- essential engineering rules;
-- how changes are verified.
-
-Treat `AGENTS.md` as a router, not an encyclopedia.
-
-Use focused supporting documents only when they have distinct responsibilities.
-
-Typical examples:
-
-- architecture — mental model, dependency direction, invariants;
-- playbook — repository-specific change workflow.
-
-Do not duplicate information already obvious from source code or configuration.
-
-## Contracts
-
-Document stable constraints only when the project actually has them.
-
-Useful contract categories may include:
-
-- compatibility;
-- persistent data;
-- upstream systems or protocols.
-
-Contracts SHOULD explain semantics, assumptions, and boundaries.
-
-Machine-readable specifications, schemas, migrations, APIs, and source code remain authoritative for concrete implementation details.
-
-Do not create empty or hypothetical contracts.
-
-## Architecture
-
-Make important boundaries and invariants explicit.
-
-Prefer concrete rules such as dependency direction and forbidden coupling over architecture terminology.
-
-Do not prescribe a universal application structure.
-
-For closely related applications or packages that frequently evolve together, prefer considering a monorepo when shared repository context materially improves system-wide reasoning and atomic changes.
-
-Do not force a monorepo when independent ownership, security, lifecycle, or release boundaries make separate repositories more appropriate.
-
-## Decisions
-
-Use ADRs or an equivalent mechanism only for significant decisions that:
-
-- affect important architecture;
-- establish long-term constraints;
-- are expensive to reverse;
-- reject plausible alternatives future maintainers may reconsider.
-
-Do not record routine implementation decisions as ADRs.
-
-Preserve historical decisions rather than rewriting them to match the present.
+Preserve actual compatibility commitments and production data. Unreleased or retired internal structures do not require speculative compatibility layers, migrations, or fallback paths. Add validation and resilience at real boundaries, not for imagined consumers or unsupported environments.
 
 ## Verification
 
-Prefer a small stable command surface such as:
+Use the project's existing toolchain and a discoverable verification path. Prefer executable checks for meaningful constraints; reuse the same checks locally and in CI where practical. Do not introduce a build wrapper, test framework, or CI workflow merely to match the reference.
 
-```text
-make check
-task check
-just check
-```
+Choose checks that establish the affected behavior: tests, type checking, builds, runtime or browser review, and reproducible measurements where relevant. A successful build is not proof of visual quality or performance. When optimizing performance, measure before and after under comparable conditions. Report what was actually verified and any important gaps.
 
-The exact tool does not matter.
+## Documentation and history
 
-The repository SHOULD provide an obvious final verification path that combines the checks appropriate to the project.
+Maintain concise, current knowledge; place each fact or decision in its appropriate source. Consolidate overlapping documentation and remove obsolete working material after retaining anything of lasting value. Use ADRs or the project's equivalent for significant decisions whose reasoning matters; retain their history rather than rewriting it.
 
-CI SHOULD reuse the same underlying verification logic whenever practical.
+Use `.local/` for temporary repository-local plans, audits, screenshots, or experiments when useful, and ensure it is ignored by Git. Keep durable or shared knowledge in tracked documentation or other existing shared resources. Use handoff notes only when ongoing work needs them.
 
-If a rule can be reliably enforced by tests, linters, schemas, generators, dependency checks, or other tooling, prefer executable enforcement over repeatedly instructing the Agent to remember it.
+For small and medium-sized projects, prefer a human-readable `CHANGELOG.md` when it adds value. At release preparation, review Git history since the previous release and relevant diffs, summarize notable changes, and preserve existing release history. Record this release workflow in the project playbook when applicable. Routine changes do not require changelog entries. Larger projects can use release notes or their existing process.
 
-## Sources of Truth
+## Result
 
-Prefer authoritative implementation artifacts over descriptive prose.
-
-A useful default order is:
-
-1. source code and tests;
-2. schemas, migrations, specifications, and generated contracts;
-3. repository configuration;
-4. explanatory engineering documentation.
-
-When documentation and implementation disagree, surface the inconsistency instead of silently trusting stale prose.
-
-## Existing Projects
-
-Before adding Agent engineering structure:
-
-1. inspect existing repository conventions;
-2. reuse existing documentation and verification mechanisms;
-3. identify real context or constraint gaps;
-4. add only the minimum structure needed to close those gaps.
-
-Do not mechanically copy the reference repository into every project.
-
-During normal feature work, do not expand Agent infrastructure unless the task exposes a real engineering gap.
-
-## New Projects
-
-When establishing a new project, consider Agent collaboration early rather than adding it after the repository becomes difficult to understand.
-
-Start small:
-
-- one Agent entry point;
-- one concise architecture model when useful;
-- explicit contracts only for real stable boundaries;
-- one verification entry point;
-- decision records only when significant decisions occur.
-
-Allow the structure to grow with the project.
-
-## Quality Bar
-
-A repository is Agent-friendly when a capable coding agent can quickly answer:
-
-- What is this system?
-- Where should this change happen?
-- What must not be broken?
-- Which artifact is authoritative?
-- How can the change be verified?
-- Why do important architectural constraints exist?
-
-Optimize for clarity and signal, not maximum documentation.
-
-Adapt the structure to the project. Preserve the responsibilities.
+Leave a repository where a new agent can find the relevant implementation, understand the intended boundaries and design, follow maintainer guidance, and verify its work without reading unnecessary documents. Prefer useful, maintained context over more agent infrastructure.
