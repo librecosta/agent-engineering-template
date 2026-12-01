@@ -2,9 +2,14 @@
 
 All notable changes to this project are documented in this file.
 
-Only tagged releases are listed as versions below. Development work that has not been released stays under `Unreleased`.
+Development work for the next version stays under `Unreleased`.
 
 ## Unreleased
 
-- Add the complete Agent Engineering Foundation Skill and document its relationship to the reference template.
-- Initialize the LibreCosta `develop` → `pre-master` → `master` branch workflow.
+## v1.0.0
+
+- Establish a cross-stack reference for human–agent collaboration with `AGENTS.md`, maintainer guidance, architecture and design documentation, and decision records.
+- Provide a self-contained Agent Engineering Foundation Skill for new and existing projects.
+- Include examples for backends, frontends, full-stack applications, creative computing, libraries, and CLIs, alongside contract examples for compatibility, data, and upstream integrations.
+- Use `make check` to verify repository structure and whitespace locally and in GitHub Actions.
+- Document the `develop` → `pre-master` → `master` workflow and provide issue and pull request templates.
