@@ -41,4 +41,4 @@ Inspect the relevant source, configuration, tests, or specifications when workin
 
 ## Verification
 
-Run `make check` for changes to this reference repository. See the [playbook](.agents/playbook.md) for its development and delivery workflow.
+Run `make check` for changes to this reference repository. Integrate on `develop` and use a pull request to deliver to `master`. See the [playbook](.agents/playbook.md) for its development and delivery workflow.

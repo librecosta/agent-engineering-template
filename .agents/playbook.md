@@ -8,11 +8,13 @@ Use the repository's existing tools. Run `make setup` if the local verification 
 
 ## Branching and Delivery
 
-Development takes place on `develop`. Changes are integrated through a pull request to `pre-master`, which is used for integration and acceptance. A subsequent pull request to `master` establishes the release baseline.
+Use `develop` for development and integration. Open one pull request from `develop` to `master` and verify its scope and checks before merging. The merged commit on `master` is the delivery baseline.
 
 ```text
-develop -> PR -> pre-master -> PR -> master
+develop -> PR -> master
 ```
+
+A merge does not require a tag or a GitHub Release. Projects adopting this template may document a different workflow when their delivery needs warrant it.
 
 Follow the requested delivery scope. A change prepared for local review remains in the working tree until the maintainer requests further delivery.
 

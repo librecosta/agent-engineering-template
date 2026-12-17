@@ -6,6 +6,8 @@ Development work for the next version stays under `Unreleased`.
 
 ## Unreleased
 
+- Use one delivery pull request from `develop` to `master` and keep tagging and releases optional.
+
 ## v1.0.0
 
 - Establish a cross-stack reference for human–agent collaboration with `AGENTS.md`, maintainer guidance, architecture and design documentation, and decision records.

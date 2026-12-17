@@ -100,7 +100,7 @@ GitHub Actions runs the same `make check` command. Other projects do not need to
 
 ## Contributing
 
-Development follows `develop` → pull request → `pre-master` → pull request → `master`. See the [engineering playbook](.agents/playbook.md) for the repository workflow.
+The default workflow is `develop` → pull request → `master`. See the [engineering playbook](.agents/playbook.md) for the repository workflow.
 
 Keep the reference model concise and adapt it to real engineering needs. The goal is better collaboration, not more agent-specific infrastructure.
 
